@@ -1,0 +1,343 @@
+# Dependency Overview
+
+- Date: 2026/06/07
+- Sources: `package.json` (root CLI), `web/package.json` (Next.js web UI), `mcp-server/package.json` (source-explorer MCP server)
+
+## List
+
+### `package.json` (root CLI) — dependencies
+
+- `@anthropic-ai/sdk`: `^0.39.0`
+    - Official Anthropic API SDK — the core client used to stream Claude completions and tool calls that drive the agent loop.
+- `@commander-js/extra-typings`: `^13.1.0`
+    - Strongly-typed Commander.js — defines the CLI command tree (`main.tsx` and `src/commands/*`).
+- `@growthbook/growthbook`: `^1.4.0`
+    - Feature-flag / A/B experimentation SDK — gates features and rollouts at runtime.
+- `@modelcontextprotocol/sdk`: `^1.12.1`
+    - Model Context Protocol SDK — implements MCP client/server integration for connecting external tools.
+- `@opentelemetry/api`: `^1.9.0`
+    - OpenTelemetry API surface — instrumentation entrypoint for tracing/metrics/logs.
+- `@opentelemetry/api-logs`: `^0.57.0`
+    - OpenTelemetry logs API — structured log emission interface.
+- `@opentelemetry/core`: `^1.30.0`
+    - OpenTelemetry core utilities shared by the SDK implementations.
+- `@opentelemetry/sdk-logs`: `^0.57.0`
+    - OpenTelemetry logs SDK — pipeline for exporting telemetry logs.
+- `@opentelemetry/sdk-metrics`: `^1.30.0`
+    - OpenTelemetry metrics SDK — collects/exports usage metrics.
+- `@opentelemetry/sdk-trace-base`: `^1.30.0`
+    - OpenTelemetry tracing SDK — span creation/export for performance tracing.
+- `@xterm/addon-fit`: `^0.10.0`
+    - xterm.js addon that fits the terminal to its container (web terminal rendering).
+- `@xterm/addon-search`: `^0.15.0`
+    - xterm.js search addon for in-terminal find.
+- `@xterm/addon-unicode11`: `^0.8.0`
+    - xterm.js Unicode 11 width handling for correct glyph spacing.
+- `@xterm/addon-web-links`: `^0.11.0`
+    - xterm.js addon making URLs in terminal output clickable.
+- `@xterm/addon-webgl`: `^0.18.0`
+    - xterm.js WebGL renderer addon for fast terminal drawing.
+- `@xterm/xterm`: `^5.5.0`
+    - xterm.js terminal emulator — renders terminal output in browser/web contexts.
+- `auto-bind`: `^5.0.1`
+    - Auto-binds class methods to instances (avoids `this` rebinding boilerplate).
+- `axios`: `^1.7.0`
+    - Promise-based HTTP client — used for REST calls (e.g. x402 payments, API helpers).
+- `chalk`: `^5.4.0`
+    - Terminal string styling/coloring for CLI output.
+- `chokidar`: `^4.0.0`
+    - Cross-platform filesystem watcher — watches files/projects for changes.
+- `cli-boxes`: `^3.0.0`
+    - Box-drawing character sets for terminal UI borders.
+- `code-excerpt`: `^4.0.0`
+    - Extracts source-code excerpts around a line — used in error/diagnostic display.
+- `diff`: `^7.0.0`
+    - Text diffing library — powers file-edit previews and structured diffs.
+- `execa`: `^9.5.0`
+    - Process execution wrapper — spawns shell/child processes more ergonomically.
+- `figures`: `^6.1.0`
+    - Unicode symbols with ASCII fallbacks for terminal UI.
+- `fuse.js`: `^7.0.0`
+    - Fuzzy-search library — powers fuzzy pickers and command/file matching.
+- `highlight.js`: `^11.11.0`
+    - Syntax highlighting for code blocks in CLI output.
+- `ignore`: `^6.0.0`
+    - `.gitignore`-style matcher — filters files during search/indexing.
+- `lodash-es`: `^4.17.21`
+    - Tree-shakeable Lodash utilities (ESM) for general data manipulation.
+- `marked`: `^15.0.0`
+    - Markdown parser — renders Markdown content in the terminal.
+- `node-pty`: `^1.1.0`
+    - Pseudo-terminal bindings — spawns interactive shells (Bash/PowerShell tools, terminal panels).
+- `p-map`: `^7.0.0`
+    - Concurrency-limited async mapping over collections.
+- `picomatch`: `^4.0.0`
+    - Fast glob matcher — backs GlobTool and pattern matching.
+- `proper-lockfile`: `^4.1.2`
+    - Inter-process file locking — guards shared session/config files.
+- `qrcode`: `^1.5.0`
+    - QR code generation — used for device/login pairing flows.
+- `react`: `^19.0.0`
+    - React 19 — component model for the Ink terminal UI.
+- `react-reconciler`: `^0.31.0`
+    - Custom React reconciler — underlies the Ink renderer that draws React to the terminal.
+- `semver`: `^7.6.0`
+    - Semantic version parsing/comparison for update and compatibility checks.
+- `stack-utils`: `^2.0.6`
+    - Stack-trace cleaning/formatting for error display.
+- `strip-ansi`: `^7.1.0`
+    - Strips ANSI escape codes from strings (terminal text measurement/cleanup).
+- `supports-hyperlinks`: `^3.1.0`
+    - Detects terminal hyperlink (OSC 8) support for clickable links.
+- `tree-kill`: `^1.2.2`
+    - Kills a process and its whole subtree — cleanup of spawned shells.
+- `type-fest`: `^4.30.0`
+    - Collection of advanced TypeScript utility types.
+- `undici`: `^7.3.0`
+    - Fast HTTP/1.1 client — used for low-level fetch/proxy networking (proxy, mTLS, relay).
+- `usehooks-ts`: `^3.1.0`
+    - Typed React hooks collection for common UI patterns.
+- `wrap-ansi`: `^9.0.0`
+    - Word-wraps strings while preserving ANSI styles for terminal layout.
+- `ws`: `^8.18.0`
+    - WebSocket client/server — Bridge/remote-control and MCP WebSocket transports.
+- `yaml`: `^2.6.0`
+    - YAML parse/stringify — config, frontmatter, and settings parsing.
+- `zod`: `^3.24.0`
+    - Schema validation — defines/validates tool input schemas and config.
+
+### `package.json` (root CLI) — devDependencies
+
+- `@biomejs/biome`: `^1.9.0`
+    - Biome linter/formatter — the repo's lint and format toolchain.
+- `@types/diff`: `^7.0.0`
+    - TypeScript types for the `diff` package.
+- `@types/lodash-es`: `^4.17.12`
+    - TypeScript types for `lodash-es`.
+- `@types/node`: `^22.10.0`
+    - Node.js type definitions for the build/runtime.
+- `@types/picomatch`: `^3.0.0`
+    - TypeScript types for `picomatch`.
+- `@types/proper-lockfile`: `^4.1.4`
+    - TypeScript types for `proper-lockfile`.
+- `@types/react`: `^19.0.0`
+    - TypeScript types for React 19.
+- `@types/semver`: `^7.5.8`
+    - TypeScript types for `semver`.
+- `@types/stack-utils`: `^2.0.3`
+    - TypeScript types for `stack-utils`.
+- `@types/ws`: `^8.5.0`
+    - TypeScript types for `ws`.
+- `esbuild`: `^0.25.0`
+    - Fast bundler/transpiler used in the build pipeline.
+- `typescript`: `^5.7.0`
+    - TypeScript compiler for type-checking and builds.
+
+### `web/package.json` (web UI) — dependencies
+
+- `next`: `^14.2.0`
+    - Next.js framework — the web UI's App Router, routing, and build system.
+- `react`: `^18.3.0`
+    - React 18 — component library for the web UI (note: web uses 18, CLI uses 19).
+- `react-dom`: `^18.3.0`
+    - React DOM renderer for the browser.
+- `zustand`: `^4.5.0`
+    - Lightweight state store for the web UI (conversation/file-viewer stores).
+- `swr`: `^2.2.0`
+    - React data-fetching/caching hooks for API requests.
+- `@radix-ui/react-collapsible`: `^1.1.0`
+    - Radix headless collapsible primitive.
+- `@radix-ui/react-dialog`: `^1.1.0`
+    - Radix headless dialog/modal primitive.
+- `@radix-ui/react-dropdown-menu`: `^2.1.0`
+    - Radix headless dropdown menu primitive.
+- `@radix-ui/react-scroll-area`: `^1.1.0`
+    - Radix headless scroll-area primitive.
+- `@radix-ui/react-select`: `^2.1.0`
+    - Radix headless select primitive.
+- `@radix-ui/react-separator`: `^1.1.0`
+    - Radix headless separator primitive.
+- `@radix-ui/react-slot`: `^1.1.0`
+    - Radix slot utility for composing component props.
+- `@radix-ui/react-switch`: `^1.1.0`
+    - Radix headless switch/toggle primitive.
+- `@radix-ui/react-tabs`: `^1.1.0`
+    - Radix headless tabs primitive.
+- `@radix-ui/react-toast`: `^1.2.0`
+    - Radix headless toast notification primitive.
+- `@radix-ui/react-tooltip`: `^1.1.0`
+    - Radix headless tooltip primitive.
+- `@tanstack/react-virtual`: `^3.8.0`
+    - Virtualized list rendering — efficient long message/file lists.
+- `framer-motion`: `^11.0.0`
+    - Animation library for web UI transitions.
+- `lucide-react`: `^0.400.0`
+    - Lucide icon set as React components.
+- `shiki`: `^1.10.0`
+    - Syntax highlighter (TextMate grammars) for code rendering in the web UI.
+- `react-markdown`: `^9.0.0`
+    - Renders Markdown as React components in chat content.
+- `remark-gfm`: `^4.0.0`
+    - GitHub-Flavored Markdown plugin for `react-markdown` (tables, strikethrough, etc.).
+- `nanoid`: `^5.0.0`
+    - Compact unique ID generation.
+- `class-variance-authority`: `^0.7.0`
+    - Variant-based className composition for styled components.
+- `clsx`: `^2.1.0`
+    - Conditional className joining utility.
+- `tailwind-merge`: `^2.3.0`
+    - Merges conflicting Tailwind classes deterministically.
+
+### `web/package.json` (web UI) — devDependencies
+
+- `@next/bundle-analyzer`: `^14.2.0`
+    - Visualizes Next.js bundle size.
+- `@types/node`: `^20`
+    - Node.js type definitions for the web build.
+- `@types/react`: `^18`
+    - TypeScript types for React 18.
+- `@types/react-dom`: `^18`
+    - TypeScript types for React DOM 18.
+- `eslint`: `^8`
+    - JavaScript/TypeScript linter for the web app.
+- `eslint-config-next`: `^14.2.0`
+    - Next.js ESLint preset.
+- `postcss`: `^8`
+    - CSS transformation pipeline (Tailwind/autoprefixer).
+- `tailwindcss`: `^3.4.0`
+    - Utility-first CSS framework for the web UI styling.
+- `autoprefixer`: `^10`
+    - PostCSS plugin adding vendor prefixes.
+- `typescript`: `^5`
+    - TypeScript compiler for the web app.
+
+### `mcp-server/package.json` (source-explorer MCP server) — dependencies
+
+- `@modelcontextprotocol/sdk`: `^1.12.1`
+    - MCP SDK — implements the server that exposes source-browsing/search tools over MCP.
+- `express`: `^4.21.0`
+    - HTTP server framework — backs the HTTP/SSE transport for the MCP server.
+
+### `mcp-server/package.json` (source-explorer MCP server) — devDependencies
+
+- `@types/express`: `^5.0.0`
+    - TypeScript types for Express.
+- `@types/node`: `^22.0.0`
+    - Node.js type definitions for the MCP server build.
+- `tsx`: `^4.19.0`
+    - On-the-fly TypeScript execution for `npm run dev`.
+- `typescript`: `^5.7.0`
+    - TypeScript compiler for the MCP server build.
+
+## Taxonomy
+
+- Core agent / API: the model client and protocol integration that drive the agent.
+   - `@anthropic-ai/sdk`
+   - `@modelcontextprotocol/sdk` (root)
+   - `zod`
+- CLI framework & terminal UI: command parsing and the React-on-terminal rendering stack.
+   - `@commander-js/extra-typings`
+   - `react` (root)
+   - `react-reconciler`
+   - `chalk`
+   - `cli-boxes`
+   - `figures`
+   - `wrap-ansi`
+   - `strip-ansi`
+   - `supports-hyperlinks`
+   - `usehooks-ts`
+- Web terminal (xterm.js): browser-side terminal emulation and addons.
+   - `@xterm/xterm`
+   - `@xterm/addon-fit`
+   - `@xterm/addon-search`
+   - `@xterm/addon-unicode11`
+   - `@xterm/addon-web-links`
+   - `@xterm/addon-webgl`
+- Process & shell: spawning, watching, and lifecycle of child processes.
+   - `node-pty`
+   - `execa`
+   - `tree-kill`
+   - `chokidar`
+   - `proper-lockfile`
+- Networking & transport: HTTP/WebSocket clients and servers.
+   - `axios`
+   - `undici`
+   - `ws`
+   - `express` (mcp-server)
+- Content processing: diffing, highlighting, markdown, and parsing.
+   - `diff`
+   - `highlight.js`
+   - `marked`
+   - `code-excerpt`
+   - `yaml`
+- Search & matching: fuzzy/glob/ignore matching.
+   - `fuse.js`
+   - `picomatch`
+   - `ignore`
+- Utilities: general-purpose helpers.
+   - `lodash-es`
+   - `p-map`
+   - `auto-bind`
+   - `type-fest`
+   - `semver`
+   - `stack-utils`
+   - `qrcode`
+- Telemetry & experimentation: instrumentation and feature flags.
+   - `@growthbook/growthbook`
+   - `@opentelemetry/api`
+   - `@opentelemetry/api-logs`
+   - `@opentelemetry/core`
+   - `@opentelemetry/sdk-logs`
+   - `@opentelemetry/sdk-metrics`
+   - `@opentelemetry/sdk-trace-base`
+- Web UI framework & state (web/): Next.js app stack and data/state layers.
+   - `next`
+   - `react` (web)
+   - `react-dom`
+   - `zustand`
+   - `swr`
+   - `@tanstack/react-virtual`
+   - `nanoid`
+- Web UI components & styling (web/): Radix primitives, animation, icons, and CSS tooling.
+   - `@radix-ui/react-collapsible`
+   - `@radix-ui/react-dialog`
+   - `@radix-ui/react-dropdown-menu`
+   - `@radix-ui/react-scroll-area`
+   - `@radix-ui/react-select`
+   - `@radix-ui/react-separator`
+   - `@radix-ui/react-slot`
+   - `@radix-ui/react-switch`
+   - `@radix-ui/react-tabs`
+   - `@radix-ui/react-toast`
+   - `@radix-ui/react-tooltip`
+   - `framer-motion`
+   - `lucide-react`
+   - `shiki`
+   - `react-markdown`
+   - `remark-gfm`
+   - `class-variance-authority`
+   - `clsx`
+   - `tailwind-merge`
+   - `tailwindcss`
+   - `postcss`
+   - `autoprefixer`
+- Build, lint & types (dev): toolchain and type definitions across all three packages.
+   - `@biomejs/biome`
+   - `esbuild`
+   - `typescript` (root, web, mcp-server)
+   - `tsx`
+   - `eslint`
+   - `eslint-config-next`
+   - `@next/bundle-analyzer`
+   - `@types/diff`
+   - `@types/lodash-es`
+   - `@types/node` (root, web, mcp-server)
+   - `@types/picomatch`
+   - `@types/proper-lockfile`
+   - `@types/react` (root, web)
+   - `@types/react-dom`
+   - `@types/semver`
+   - `@types/stack-utils`
+   - `@types/ws`
+   - `@types/express`
+```
